@@ -25,6 +25,7 @@ Deno.test('OpenAI compose: foto primero, boceto despues, calidad fija y la clave
   assertEquals(calls[0].url, 'https://api.openai.com/v1/images/edits');
   assertEquals((calls[0].init.headers as Record<string, string>).Authorization, 'Bearer sk-test');
   const form = calls[0].init.body as FormData;
+  assertEquals(form.get('model'), 'gpt-image-2.5-sunburst');
   assertEquals(form.get('quality'), 'medium');
   const images = form.getAll('image[]') as File[];
   assertEquals(images.map((f) => f.name), ['foto.jpg', 'boceto.png']);

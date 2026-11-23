@@ -91,7 +91,7 @@ function providerFailure(status: number, detail: string): ProviderError {
 
 export function openAiProvider(
   apiKey: string,
-  { fetchImpl = fetch, model = 'gpt-image-1', quality = 'medium' }: { fetchImpl?: Fetch; model?: string; quality?: string } = {},
+  { fetchImpl = fetch, model = 'gpt-image-2.5-sunburst', quality = 'medium' }: { fetchImpl?: Fetch; model?: string; quality?: string } = {},
 ): AiProvider {
   const base = 'https://api.openai.com/v1';
   const auth = { Authorization: `Bearer ${apiKey}` };
@@ -191,9 +191,10 @@ export function providerFromEnv(env: Record<string, string | undefined>, fetchIm
   const openai = env.OPENAI_API_KEY?.trim();
   const gemini = env.GEMINI_API_KEY?.trim();
   const quality = env.AI_IMAGE_QUALITY?.trim() || 'medium';
-  if (requested === 'openai') return openai ? openAiProvider(openai, { fetchImpl, quality }) : null;
+  const imageModel = env.AI_IMAGE_MODEL?.trim() || 'gpt-image-2.5-sunburst';
+  if (requested === 'openai') return openai ? openAiProvider(openai, { fetchImpl, quality, model: imageModel }) : null;
   if (requested === 'gemini') return gemini ? geminiProvider(gemini, { fetchImpl }) : null;
-  if (openai) return openAiProvider(openai, { fetchImpl, quality });
+  if (openai) return openAiProvider(openai, { fetchImpl, quality, model: imageModel });
   if (gemini) return geminiProvider(gemini, { fetchImpl });
   return null;
 }

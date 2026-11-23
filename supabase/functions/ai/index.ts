@@ -8,6 +8,7 @@
  *   AI_PROVIDER        (opcional) 'openai' | 'gemini'; sin el, el primero con clave
  *   AI_DAILY_LIMIT     (opcional) usos de IA por cuenta y dia, por defecto 10
  *   AI_IMAGE_QUALITY   (opcional, OpenAI) 'low' | 'medium' | 'high', por defecto 'medium'
+ *   AI_IMAGE_MODEL     (opcional, OpenAI) por defecto 'gpt-image-2.5-sunburst'
  * SUPABASE_URL y SUPABASE_ANON_KEY los pone Supabase solo.
  *
  * Desplegar:  npx supabase functions deploy ai
